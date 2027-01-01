@@ -1,6 +1,5 @@
 name: Dashboard diag
 on:
-  workflow_dispatch:
   push:
     branches: [main]
     paths: ['.github/workflows/dashboard-diag.yml']
@@ -9,17 +8,28 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
-      - name: Install Cocos Dashboard via winget
+      - name: Probe editor URL patterns
         shell: pwsh
         run: |
-          winget install --id Cocos.CocosDashboard -e --silent --accept-source-agreements --accept-package-agreements
-          Get-ChildItem "C:\Program Files" -Directory | Where-Object Name -match 'Cocos' | Select-Object FullName
-          Get-ChildItem $env:LOCALAPPDATA\Programs -Directory -ErrorAction SilentlyContinue | Where-Object Name -match 'Cocos' | Select-Object FullName
-      - name: Grep dashboard resources for editor download URLs
+          $urls = @()
+          foreach ($v in @('3.8.8','3.8.3','3.8.2')) {
+            $urls += "https://download.cocos.com/CocosCreator/v$v/CocosCreator_v${v}_Windows.zip"
+            $urls += "https://download.cocos.com/CocosCreator/v$v/CocosCreator-v$v-win.zip"
+            $urls += "https://download.cocos.com/CocosCreator/v3/CocosCreator_v$v.zip"
+            $urls += "https://download.cocos.com/CocosDashboard/CocosCreator/v$v/CocosCreator_v${v}_Windows.zip"
+            $urls += "https://download.cocos.com/CocosCreator/$v/CocosCreator_v${v}_Windows.zip"
+          }
+          foreach ($url in $urls) {
+            $code = curl.exe -s -o NUL -w "%{http_code}" -L -r 0-1023 $url
+            Write-Host "$code $url"
+          }
+      - name: Install dashboard and find exe + grep urls
         shell: pwsh
         run: |
-          $dirs = Get-ChildItem "C:\Program Files","$env:LOCALAPPDATA\Programs","C:\CocosDashboard" -Directory -ErrorAction SilentlyContinue | Where-Object Name -match 'Cocos'
-          foreach ($d in $dirs) {
-            Write-Host "== $($d.FullName)"
-            Get-ChildItem $d.FullName -Recurse -File -Include *.js,*.json,*.asar -ErrorAction SilentlyContinue | Select-Object -First 20 FullName,Length
+          winget install --id Cocos.CocosDashboard -e --silent --accept-source-agreements --accept-package-agreements | Select-Object -Last 3
+          $exe = Get-ChildItem C:\ -Recurse -Filter CocosDashboard.exe -ErrorAction SilentlyContinue | Select-Object -First 3
+          $exe | ForEach-Object { Write-Host "EXE $($_.FullName)" }
+          foreach ($e in $exe) {
+            $dir = $e.DirectoryName
+            Get-ChildItem $dir -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 30 | ForEach-Object { Write-Host "FILE $($_.FullName) $($_.Length)" }
           }
