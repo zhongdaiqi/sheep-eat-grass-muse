@@ -1,0 +1,25 @@
+name: Dashboard diag
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/dashboard-diag.yml']
+jobs:
+  diag:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Install Cocos Dashboard via winget
+        shell: pwsh
+        run: |
+          winget install --id Cocos.CocosDashboard -e --silent --accept-source-agreements --accept-package-agreements
+          Get-ChildItem "C:\Program Files" -Directory | Where-Object Name -match 'Cocos' | Select-Object FullName
+          Get-ChildItem $env:LOCALAPPDATA\Programs -Directory -ErrorAction SilentlyContinue | Where-Object Name -match 'Cocos' | Select-Object FullName
+      - name: Grep dashboard resources for editor download URLs
+        shell: pwsh
+        run: |
+          $dirs = Get-ChildItem "C:\Program Files","$env:LOCALAPPDATA\Programs","C:\CocosDashboard" -Directory -ErrorAction SilentlyContinue | Where-Object Name -match 'Cocos'
+          foreach ($d in $dirs) {
+            Write-Host "== $($d.FullName)"
+            Get-ChildItem $d.FullName -Recurse -File -Include *.js,*.json,*.asar -ErrorAction SilentlyContinue | Select-Object -First 20 FullName,Length
+          }
