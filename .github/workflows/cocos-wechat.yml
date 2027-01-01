@@ -1,4 +1,4 @@
-name: Cocos WeChat Build (1.0.16)
+name: Cocos WeChat Build (1.0.16.1)
 # bo 2027-01-01 决定使用 Cocos 重做。编辑器 zip 直链已全 404（2027-01-01 实测），
 # 改用开源 COCOS CLI (github.com/cocos/cocos-cli, MIT) 在 ubuntu 构建 wechatgame，
 # 再用现有上传密钥 secret 上传开发版并生成预览 QR。
@@ -9,7 +9,7 @@ on:
       - 'cocos/**'
       - '.github/workflows/cocos-wechat.yml'
 env:
-  VERSION: '1.0.16'
+  VERSION: '1.0.16.1'
 concurrency: cocos-wechat
 jobs:
   test:
