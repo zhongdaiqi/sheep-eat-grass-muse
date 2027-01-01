@@ -1,0 +1,103 @@
+name: Cocos WeChat Build (1.0.16)
+# bo 2027-01-01 决定使用 Cocos 重做。编辑器 zip 直链已全 404（2027-01-01 实测），
+# 改用开源 COCOS CLI (github.com/cocos/cocos-cli, MIT) 在 ubuntu 构建 wechatgame，
+# 再用现有上传密钥 secret 上传开发版并生成预览 QR。
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cocos/**'
+      - '.github/workflows/cocos-wechat.yml'
+env:
+  VERSION: '1.0.16'
+concurrency: cocos-wechat
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Logic tests (solvable levels, same-color, rescue)
+        run: |
+          npx -y -p typescript@5.4 tsc cocos/assets/scripts/logic.ts cocos/assets/scripts/levels.ts \
+            --outDir /tmp/cocos-logic-test --module commonjs --target es2020 --strict
+          node cocos/tools/test-logic.mjs /tmp/cocos-logic-test
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Decode base64 assets
+        run: |
+          cd cocos/assets-base64
+          find . -name '*.b64' | while read f; do
+            out="../assets/resources/${f%.b64}"
+            mkdir -p "$(dirname "$out")"
+            base64 -d "$f" > "$out"
+            echo "decoded $out"
+          done
+      - name: Inject appid into build config (masked)
+        run: |
+          node -e "
+            const fs=require('fs');
+            const appid=JSON.parse(fs.readFileSync('project.config.json','utf8')).appid;
+            console.log('::add-mask::'+appid);
+            const cfg=JSON.parse(fs.readFileSync('cocos/build-configs/wechatgame.json','utf8'));
+            cfg.packages.wechatgame.appid=appid;
+            fs.writeFileSync('/tmp/build.json', JSON.stringify(cfg,null,2));
+            fs.writeFileSync('cocos/build-configs/wechatgame.json', JSON.stringify(cfg,null,2));
+            console.log('build config ready');
+          "
+      - name: Cache COCOS CLI + engine
+        id: cli-cache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/cocos-cli
+          key: cocos-cli-v1
+      - name: Clone COCOS CLI
+        if: steps.cli-cache.outputs.cache-hit != 'true'
+        run: git clone --depth 1 https://github.com/cocos/cocos-cli.git /tmp/cocos-cli
+      - name: Install COCOS CLI
+        if: steps.cli-cache.outputs.cache-hit != 'true'
+        working-directory: /tmp/cocos-cli
+        run: |
+          npm install -g node-gyp
+          COCOS_SKIP_POSTINSTALL_PREPARE=true npm install --no-audit --no-fund
+          npm run fetch:engine
+          npm run install:engine
+          npm run setup:dev
+      - name: CLI help
+        run: |
+          node /tmp/cocos-cli/dist/entry/cli.js --help || true
+          node /tmp/cocos-cli/dist/entry/cli.js build --help || true
+      - name: Build wechatgame
+        run: |
+          node /tmp/cocos-cli/dist/entry/cli.js doctor --project ./cocos || true
+          node /tmp/cocos-cli/dist/entry/cli.js build --project ./cocos --platform wechatgame || node /tmp/cocos-cli/dist/entry/cli.js build --project ./cocos --platform wechatgame --config /tmp/build.json
+          ls -la cocos/build/ || true
+          test -f cocos/build/wechatgame/game.json
+          du -sh cocos/build/wechatgame
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: wechatgame-build
+          path: cocos/build/wechatgame
+      - name: Upload WeChat dev version + preview QR
+        env:
+          WECHAT_MINI_APP_UPLOAD_KEY: ${{ secrets.WECHAT_MINI_APP_UPLOAD_KEY }}
+        run: |
+          npm init -y >/dev/null
+          npm i miniprogram-ci --no-audit --no-fund
+          node cocos/tools/upload-wechat.mjs
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: preview-qr-cocos
+          path: preview-qr-cocos.jpg
