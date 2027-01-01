@@ -2,14 +2,15 @@ name: Dashboard diag
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/dashboard-diag.yml']
+    paths: ['.github/workflows/dashboard-diag.yml','cocos/tools/grep-asar.py']
 jobs:
   diag:
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
-      - name: List dashboard resources
+      - uses: actions/checkout@v4
+      - name: Grep cocos.asar
         shell: pwsh
         run: |
           winget install --id Cocos.CocosDashboard -e --silent --accept-source-agreements --accept-package-agreements | Select-Object -Last 2
-          Get-ChildItem "C:\Program Files (x86)\CocosDashboard\resources" -Recurse -File | Sort-Object Length -Descending | Select-Object -First 30 | ForEach-Object { Write-Host "RES $($_.FullName) $($_.Length)" }
+          python cocos/tools/grep-asar.py
