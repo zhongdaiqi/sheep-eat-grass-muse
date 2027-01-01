@@ -79,8 +79,9 @@ jobs:
           node /tmp/cocos-cli/dist/entry/cli.js build --help || true
       - name: Build wechatgame
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libegl1-mesa > /dev/null
           node /tmp/cocos-cli/dist/entry/cli.js doctor --project ./cocos || true
-          node /tmp/cocos-cli/dist/entry/cli.js build --project ./cocos --platform wechatgame || node /tmp/cocos-cli/dist/entry/cli.js build --project ./cocos --platform wechatgame --config /tmp/build.json
+          xvfb-run -a node /tmp/cocos-cli/dist/entry/cli.js build --project ./cocos --platform wechatgame || xvfb-run -a node /tmp/cocos-cli/dist/entry/cli.js build --project ./cocos --platform wechatgame --config /tmp/build.json
           ls -la cocos/build/ || true
           test -f cocos/build/wechatgame/game.json
           du -sh cocos/build/wechatgame
