@@ -1,0 +1,234 @@
+{
+  "modules": {
+    "graphics": {
+      "pipeline": "legacy-pipeline"
+    },
+    "configs": {
+      "migrationsConfig": {
+        "cache": {
+          "base": {
+            "_value": true
+          },
+          "gfx-webgl": {
+            "_value": true
+          },
+          "gfx-webgl2": {
+            "_value": false
+          },
+          "gfx-webgpu": {
+            "_value": false
+          },
+          "animation": {
+            "_value": true
+          },
+          "skeletal-animation": {
+            "_value": false
+          },
+          "3d": {
+            "_value": true
+          },
+          "meshopt": {
+            "_value": false
+          },
+          "2d": {
+            "_value": true
+          },
+          "sorting-2d": {
+            "_value": true
+          },
+          "rich-text": {
+            "_value": false
+          },
+          "mask": {
+            "_value": true
+          },
+          "graphics": {
+            "_value": true
+          },
+          "ui-skew": {
+            "_value": false
+          },
+          "affine-transform": {
+            "_value": false
+          },
+          "ui": {
+            "_value": true
+          },
+          "particle": {
+            "_value": false
+          },
+          "physics": {
+            "_value": false
+          },
+          "physics-2d": {
+            "_value": false
+          },
+          "intersection-2d": {
+            "_value": false
+          },
+          "primitive": {
+            "_value": true
+          },
+          "profiler": {
+            "_value": false
+          },
+          "occlusion-query": {
+            "_value": false
+          },
+          "geometry-renderer": {
+            "_value": false
+          },
+          "debug-renderer": {
+            "_value": false
+          },
+          "audio": {
+            "_value": true
+          },
+          "video": {
+            "_value": false
+          },
+          "webview": {
+            "_value": false
+          },
+          "tween": {
+            "_value": true
+          },
+          "terrain": {
+            "_value": false
+          },
+          "light-probe": {
+            "_value": false
+          },
+          "tiled-map": {
+            "_value": false
+          },
+          "spine": {
+            "_value": false
+          },
+          "dragon-bones": {
+            "_value": false
+          },
+          "marionette": {
+            "_value": false
+          },
+          "custom-pipeline": {
+            "_value": false
+          }
+        }
+      },
+      "cache": {
+        "modules": {
+          "base": {
+            "_value": true
+          },
+          "gfx-webgl": {
+            "_value": true
+          },
+          "gfx-webgl2": {
+            "_value": false
+          },
+          "gfx-webgpu": {
+            "_value": false
+          },
+          "animation": {
+            "_value": true
+          },
+          "skeletal-animation": {
+            "_value": false
+          },
+          "3d": {
+            "_value": true
+          },
+          "meshopt": {
+            "_value": false
+          },
+          "2d": {
+            "_value": true
+          },
+          "sorting-2d": {
+            "_value": true
+          },
+          "rich-text": {
+            "_value": false
+          },
+          "mask": {
+            "_value": true
+          },
+          "graphics": {
+            "_value": true
+          },
+          "ui-skew": {
+            "_value": false
+          },
+          "affine-transform": {
+            "_value": false
+          },
+          "ui": {
+            "_value": true
+          },
+          "particle": {
+            "_value": false
+          },
+          "physics": {
+            "_value": false
+          },
+          "physics-2d": {
+            "_value": false
+          },
+          "intersection-2d": {
+            "_value": false
+          },
+          "primitive": {
+            "_value": true
+          },
+          "profiler": {
+            "_value": false
+          },
+          "occlusion-query": {
+            "_value": false
+          },
+          "geometry-renderer": {
+            "_value": false
+          },
+          "debug-renderer": {
+            "_value": false
+          },
+          "audio": {
+            "_value": true
+          },
+          "video": {
+            "_value": false
+          },
+          "webview": {
+            "_value": false
+          },
+          "tween": {
+            "_value": true
+          },
+          "terrain": {
+            "_value": false
+          },
+          "light-probe": {
+            "_value": false
+          },
+          "tiled-map": {
+            "_value": false
+          },
+          "spine": {
+            "_value": false
+          },
+          "dragon-bones": {
+            "_value": false
+          },
+          "marionette": {
+            "_value": false
+          },
+          "custom-pipeline": {
+            "_value": false
+          }
+        }
+      }
+    }
+  },
+  "__version__": "1.0.12"
+}

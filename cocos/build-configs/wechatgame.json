@@ -1,0 +1,36 @@
+{
+  "name": "sheep-eat-grass",
+  "platform": "wechatgame",
+  "buildPath": "project://build",
+  "outputName": "wechatgame",
+  "debug": false,
+  "md5Cache": false,
+  "skipCompressTexture": false,
+  "sourceMaps": false,
+  "overwriteProjectSettings": {
+    "includeModules": {}
+  },
+  "startScene": "59b6cbb0-67fa-5176-85ab-757deb957ac6",
+  "scenes": [
+    {
+      "url": "db://assets/main.scene",
+      "uuid": "59b6cbb0-67fa-5176-85ab-757deb957ac6"
+    }
+  ],
+  "packages": {
+    "wechatgame": {
+      "appid": "",
+      "orientation": "portrait",
+      "separateEngine": false,
+      "buildOpenDataContextTemplate": false,
+      "remoteServerAddress": "",
+      "subContext": "",
+      "bundleConfigs": []
+    }
+  },
+  "bundleConfigs": [],
+  "inlineSpriteFrames": false,
+  "mainBundleCompressionType": "merge_dep",
+  "mainBundleIsRemote": false,
+  "useBuiltinServer": false
+}

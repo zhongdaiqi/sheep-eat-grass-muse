@@ -1,0 +1,10 @@
+{
+  "creator": {
+    "version": "3.8.8"
+  },
+  "name": "sheep-eat-grass",
+  "type": "3d",
+  "uuid": "ce98043b-e0f7-5c61-af2c-f24a24e7972e",
+  "version": "1.0.16",
+  "description": "小羊啃草 Cocos Creator 3.8 重做版（个人主体 IAA-only）"
+}
