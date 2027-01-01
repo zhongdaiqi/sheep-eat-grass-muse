@@ -81,6 +81,10 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libegl1 libgles2 > /dev/null
           node /tmp/cocos-cli/dist/entry/cli.js doctor --project ./cocos || true
+          node /tmp/cocos-cli/dist/entry/cli.js component --help || true
+          node /tmp/cocos-cli/dist/entry/cli.js engine --help || true
+          node /tmp/cocos-cli/dist/entry/cli.js engine install --project ./cocos --platform wechatgame || true
+          node /tmp/cocos-cli/dist/entry/cli.js component list || true
           xvfb-run -a node /tmp/cocos-cli/dist/entry/cli.js build --project ./cocos --platform wechatgame || xvfb-run -a node /tmp/cocos-cli/dist/entry/cli.js build --project ./cocos --platform wechatgame --config /tmp/build.json
           ls -la cocos/build/ || true
           test -f cocos/build/wechatgame/game.json
